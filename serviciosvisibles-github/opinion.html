@@ -39,17 +39,12 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:var(--acc)}
 .st input:checked+span{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}.chk input{margin-top:4px;accent-color:#3b9eff;width:18px;height:18px}
 button{background:var(--acc);color:#000;font:700 16px Outfit,sans-serif;border:0;border-radius:999px;padding:16px 28px;cursor:pointer;justify-self:start}
+.actions{display:flex;flex-wrap:wrap;gap:12px}.actions button.secondary{background:transparent;color:#fff;border:1px solid var(--line)}.note{color:var(--muted);font-size:14px;margin:0}
 small{color:var(--muted);font-weight:400}
 </style>
 <h1>¿Qué tal fue trabajar conmigo?</h1>
-<p>Tu opinión ayuda a otros negocios a decidirse. Son dos minutos. Déjame tu correo para confirmar que eres cliente; no se publica. La reviso y la publico en la web.</p>
-<form name="opiniones" method="POST" action="https://formsubmit.co/webspain2026@gmail.com">
-<input type="hidden" name="_subject" value="Nueva opinión para serviciosvisibles.com">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_next" value="https://serviciosvisibles.com/gracias-opinion.html">
-
-<input type="hidden" name="form-name" value="opiniones">
+<p>Tu opinión ayuda a otros negocios a decidirse. Son dos minutos. Déjame tu correo para confirmar que eres cliente; no se publica. Al enviar, se abrirá tu correo o WhatsApp con la reseña ya preparada: solo tendrás que pulsar enviar. La reviso y la publico en la web.</p>
+<form id="review-form" name="opiniones">
 <p hidden><label>No rellenar: <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
 <label class="f">Tu nombre *<input type="text" name="nombre" required autocomplete="name" placeholder="Ej: David G."></label>
 <label class="f">Nombre de tu negocio *<input type="text" name="negocio" required placeholder="Ej: Reformas García"></label>
@@ -59,9 +54,48 @@ small{color:var(--muted);font-weight:400}
 <label class="f">Tu correo electrónico * <small>(no se publica; solo lo uso para confirmar tu reseña)</small><input type="email" name="email" required autocomplete="email" placeholder="tu@email.com"></label>
 <label class="chk"><input type="checkbox" name="permiso_publicar" value="Sí" required><span>Autorizo a publicar mi opinión, mi nombre, el nombre de mi negocio y su web en serviciosvisibles.com. *</span></label>
 <label class="chk"><input type="checkbox" name="privacidad" value="Aceptada" required><span>He leído la <a href="/privacidad.html" target="_blank">política de privacidad</a>. *</span></label>
-<button type="submit">Enviar mi opinión</button>
+<div class="actions"><button type="button" data-send="email">Enviar mi reseña por correo</button><button type="button" class="secondary" data-send="whatsapp">Enviar por WhatsApp</button></div>
+<p class="note">Tu correo no se publica. Solo lo uso para confirmar que la reseña es de un cliente real.</p>
 </form>
 </main>
+<script>
+(function(){
+  var form=document.getElementById('review-form');
+  function value(name){var field=form.elements[name];return field?String(field.value||'').trim():'';}
+  function buildMessage(){
+    var rating=Number(value('valoracion')||5);
+    var lines=[
+      'Hola Adrián, quiero dejar una reseña para Servicios Visibles.',
+      '',
+      'Nombre: '+value('nombre'),
+      'Negocio: '+value('negocio'),
+      'Web: '+(value('web')||'No indicada'),
+      'Valoración: '+'★'.repeat(rating)+' ('+rating+'/5)',
+      'Correo de contacto (no publicar): '+value('email'),
+      '',
+      'Opinión:',
+      value('comentario'),
+      '',
+      'Autorizo a publicar mi opinión, mi nombre, el nombre de mi negocio y su web en serviciosvisibles.com.',
+      'He leído la política de privacidad.'
+    ];
+    return lines.join('\n');
+  }
+  function send(channel){
+    if(value('_honey'))return;
+    if(!form.reportValidity())return;
+    var message=buildMessage();
+    if(channel==='whatsapp'){
+      window.open('https://wa.me/34617981198?text='+encodeURIComponent(message),'_blank','noopener');
+    }else{
+      window.location.href='mailto:webspain2026@gmail.com?subject='+encodeURIComponent('Nueva reseña para serviciosvisibles.com')+'&body='+encodeURIComponent(message);
+    }
+  }
+  form.querySelectorAll('[data-send]').forEach(function(button){
+    button.addEventListener('click',function(){send(button.getAttribute('data-send'));});
+  });
+})();
+</script>
 <footer><div class="wrap"><p>© 2026 Servicios Visibles · <a href="tel:+34617981198">+34 617 981 198</a> · <a href="mailto:webspain2026@gmail.com">webspain2026@gmail.com</a></p>
 <p><a href="/">Inicio</a><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a></p></div></footer>
 </body></html>
