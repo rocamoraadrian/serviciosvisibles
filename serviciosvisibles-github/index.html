@@ -563,6 +563,10 @@ header .wrap,.hero .wrap{width:min(1340px,100% - 56px)}
   .hero-copy h1{font-size:1.78rem}
   .hero-trust{font-size:.7rem}
 }
+
+/* Botón flotante de WhatsApp: siempre visible al hacer scroll, sin molestar */
+.wa-float{position:fixed!important;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:999;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none}
+@media (max-width:560px){.wa-float{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:54px;height:54px}}
 </style>
 
 <style>
@@ -578,7 +582,7 @@ header .wrap,.hero .wrap{width:min(1340px,100% - 56px)}
 .logo .sv-logo{height:46px;width:auto;display:block;flex:none}
 .sv-blue{font-style:normal;color:#1fb6ff}
 .wa-float{transition:opacity .25s,transform .25s}
-.wa-float.on-hero{opacity:0;transform:scale(.6);pointer-events:none}
+
 </style>
 </head>
 <body>
@@ -1272,6 +1276,6 @@ if(!("IntersectionObserver" in window)){document.querySelectorAll(".reveal").for
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.1});
 document.querySelectorAll(".reveal").forEach(function(e){io.observe(e)});})();
 </script>
-<script>(function(){var h=document.getElementById("inicio"),f=document.querySelector(".wa-float");if(!h||!f)return;function u(){f.classList.toggle("on-hero",h.getBoundingClientRect().bottom>90)}addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u()})();</script>
+
 </body>
 </html>
