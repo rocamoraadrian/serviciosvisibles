@@ -574,6 +574,11 @@ header .wrap,.hero .wrap{width:min(1340px,100% - 56px)}
 .hero-img-link{position:absolute;display:block;border-radius:999px;-webkit-tap-highlight-color:transparent}
 .hero-img-link:focus-visible{outline:3px solid #00c2ff;outline-offset:2px;background:rgba(0,194,255,.15)}
 @media (max-width:760px){.hero-img-in{max-width:100%}}
+.hero-img-in{max-width:1219px}
+.logo .sv-logo{height:46px;width:auto;display:block;flex:none}
+.sv-blue{font-style:normal;color:#1fb6ff}
+.wa-float{transition:opacity .25s,transform .25s}
+.wa-float.on-hero{opacity:0;transform:scale(.6);pointer-events:none}
 </style>
 </head>
 <body>
@@ -582,8 +587,8 @@ header .wrap,.hero .wrap{width:min(1340px,100% - 56px)}
 <header>
   <div class="wrap nav">
     <a class="logo" href="#inicio" aria-label="Servicios Visibles, ir al inicio">
-      <span class="mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></span>
-      <span>Servicios Visibles<small>Web · Apps · Automatizaciones</small></span>
+      <img class="sv-logo" src="sv-logo.png" width="110" height="76" alt="" aria-hidden="true">
+      <span>Servicios <em class="sv-blue">Visibles</em><small>Web · Apps · Automatizaciones</small></span>
     </a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f2f6fd" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -608,13 +613,15 @@ header .wrap,.hero .wrap{width:min(1340px,100% - 56px)}
     <p>Soy Adrián. Creo páginas web, aplicaciones y automatizaciones a medida para que te encuentren en Google, te escriban por WhatsApp y dejes de perder horas en tareas repetitivas. Sin agencia, sin intermediarios y sin tecnicismos. Web desde 180 €, pago único, sin IVA. Valoración 5.0/5 con 4 reseñas de clientes y trato directo conmigo.</p>
   </div>
   <div class="hero-img-in">
-    <img src="hero-servicios-visibles.jpg" width="1024" height="1442" alt="Servicios Visibles: páginas web que traen clientes a tu negocio. Soy Adrián, creo páginas web, aplicaciones y automatizaciones a medida. Web desde 180 euros, pago único, sin IVA. Páginas web profesionales, automatizaciones inteligentes, asistentes telefónicos y aplicaciones a medida. Valoración 5.0/5 con 4 reseñas de clientes." fetchpriority="high">
-      <a class="hero-img-link" style="left:2.64%;top:46.05%;width:31.05%;height:5.69%" href="#presupuesto" aria-label="Pedir presupuesto sin compromiso"><span class="sr-only">Pedir presupuesto sin compromiso</span></a>
-      <a class="hero-img-link" style="left:35.06%;top:46.05%;width:30.08%;height:5.69%" href="https://wa.me/34617981198?text=Hola%20Adri%C3%A1n%2C%20quiero%20informaci%C3%B3n%20para%20mi%20negocio" target="_blank" rel="noopener" aria-label="Hablar por WhatsApp"><span class="sr-only">Hablar por WhatsApp</span></a>
-      <a class="hero-img-link" style="left:2.34%;top:55.34%;width:22.66%;height:11.65%" href="#servicio-web" aria-label="Páginas web profesionales"><span class="sr-only">Páginas web profesionales</span></a>
-      <a class="hero-img-link" style="left:26.56%;top:55.34%;width:22.66%;height:11.65%" href="#servicio-automatizaciones" aria-label="Automatizaciones inteligentes"><span class="sr-only">Automatizaciones inteligentes</span></a>
-      <a class="hero-img-link" style="left:50.78%;top:55.34%;width:22.66%;height:11.65%" href="#presupuesto" aria-label="Asistentes telefónicos"><span class="sr-only">Asistentes telefónicos</span></a>
-      <a class="hero-img-link" style="left:75.00%;top:55.34%;width:22.66%;height:11.65%" href="#servicio-apps" aria-label="Aplicaciones a medida"><span class="sr-only">Aplicaciones a medida</span></a>
+    <img src="hero-diseno.jpg" width="1219" height="1196" alt="Servicios Visibles: páginas web que traen clientes a tu negocio. Soy Adrián, creo páginas web, aplicaciones y automatizaciones a medida. Web desde 180 euros, pago único, sin IVA. Páginas web profesionales, automatizaciones inteligentes, asistentes telefónicos y aplicaciones a medida. Valoración 5.0/5 con 4 reseñas de clientes." fetchpriority="high">
+      <a class="hero-img-link" style="left:3.53%;top:55.02%;width:30.52%;height:7.61%" href="#presupuesto" aria-label="Pedir presupuesto sin compromiso"><span class="sr-only">Pedir presupuesto sin compromiso</span></a>
+      <a class="hero-img-link" style="left:35.77%;top:55.02%;width:30.84%;height:7.61%" href="https://wa.me/34617981198?text=Hola%20Adri%C3%A1n%2C%20quiero%20informaci%C3%B3n%20para%20mi%20negocio" target="_blank" rel="noopener" aria-label="Hablar por WhatsApp"><span class="sr-only">Hablar por WhatsApp</span></a>
+      <a class="hero-img-link" style="left:3.53%;top:66.81%;width:22.31%;height:13.80%" href="#servicio-web" aria-label="Páginas web profesionales"><span class="sr-only">Páginas web profesionales</span></a>
+      <a class="hero-img-link" style="left:27.65%;top:66.81%;width:21.90%;height:13.80%" href="#servicio-automatizaciones" aria-label="Automatizaciones inteligentes"><span class="sr-only">Automatizaciones inteligentes</span></a>
+      <a class="hero-img-link" style="left:51.19%;top:66.81%;width:21.82%;height:13.80%" href="#presupuesto" aria-label="Asistentes telefónicos"><span class="sr-only">Asistentes telefónicos</span></a>
+      <a class="hero-img-link" style="left:74.73%;top:66.81%;width:21.74%;height:13.80%" href="#servicio-apps" aria-label="Aplicaciones a medida"><span class="sr-only">Aplicaciones a medida</span></a>
+      <a class="hero-img-link" style="left:89.99%;top:87.04%;width:7.88%;height:7.94%" href="https://wa.me/34617981198?text=Hola%20Adri%C3%A1n%2C%20quiero%20informaci%C3%B3n%20para%20mi%20negocio" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><span class="sr-only">Escribir por WhatsApp</span></a>
+      <a class="hero-img-link" style="left:12.31%;top:84.53%;width:68.09%;height:6.27%" href="#opiniones" aria-label="Ver las 4 reseñas de clientes"><span class="sr-only">Ver las 4 reseñas de clientes</span></a>
   </div>
 </section>
 
@@ -1139,8 +1146,8 @@ header .wrap,.hero .wrap{width:min(1340px,100% - 56px)}
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="logo" href="#inicio" aria-label="Servicios Visibles, ir al inicio">
-          <span class="mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></span>
-          <span>Servicios Visibles<small>Web · Apps · Automatizaciones</small></span>
+          <img class="sv-logo" src="sv-logo.png" width="110" height="76" alt="" aria-hidden="true">
+          <span>Servicios <em class="sv-blue">Visibles</em><small>Web · Apps · Automatizaciones</small></span>
         </a>
         <p>Creo páginas web, aplicaciones y automatizaciones a medida para negocios y autónomos en España. Trato directo conmigo, sin agencia.</p>
       </div>
@@ -1265,5 +1272,6 @@ if(!("IntersectionObserver" in window)){document.querySelectorAll(".reveal").for
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.1});
 document.querySelectorAll(".reveal").forEach(function(e){io.observe(e)});})();
 </script>
+<script>(function(){var h=document.getElementById("inicio"),f=document.querySelector(".wa-float");if(!h||!f)return;function u(){f.classList.toggle("on-hero",h.getBoundingClientRect().bottom>90)}addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u()})();</script>
 </body>
 </html>
