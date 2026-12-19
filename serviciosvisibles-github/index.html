@@ -584,6 +584,9 @@ header .wrap,.hero .wrap{width:min(1340px,100% - 56px)}
 @media(max-width:760px){.hero-ayuda{padding:34px 0 26px}.hero-ayuda-in{grid-template-columns:1fr;gap:26px}.hero-ayuda-foto{max-width:340px;margin:0 auto}.hero-ayuda-cards{grid-template-columns:repeat(2,1fr)}}
 .hero-panel{background:rgba(10,30,64,.55);border:3px solid rgba(60,180,255,.8);border-radius:34px;box-shadow:0 0 44px rgba(30,150,255,.45);padding:48px 30px;text-align:center;color:#fff}.hero-panel img{width:220px;height:auto;margin:0 auto 22px;border:0;box-shadow:none}.hero-panel strong{display:block;font-size:1.7rem;margin-bottom:10px}.hero-panel span{color:#a9cfff;line-height:1.6}
 .hero-ayuda-botones .btn{display:inline-block;padding:16px 30px;border-radius:999px;font-weight:800;text-decoration:none}.hero-ayuda-botones .btn-primary{background:linear-gradient(135deg,#1593ff,#0066ff);color:#fff;box-shadow:0 12px 30px rgba(0,110,255,.4)}
+
+.hero-panel{padding:0;overflow:hidden}.hero-panel img{width:100%;height:100%;max-height:640px;object-fit:cover;margin:0;border-radius:31px}
+@media(max-width:760px){.hero-ayuda{background:linear-gradient(180deg,rgba(2,10,28,.82),rgba(2,10,28,.68) 45%,rgba(2,10,28,.94)),url('hero-realista.jpg') center 18%/cover no-repeat}.hero-panel{display:none}.hero-ayuda-texto{text-shadow:0 2px 18px rgba(0,0,0,.65)}}
 </style>
 
 <style>
@@ -640,7 +643,7 @@ header .wrap,.hero .wrap{width:min(1340px,100% - 56px)}
         <a class="btn btn-wa" href="#detalle" target="_blank" rel="noopener">Descubrir soluciones</a>
       </div>
     </div>
-    <div class="hero-ayuda-foto hero-panel"><img src="sv-logo.png" alt="Logotipo de Servicios Visibles" width="220" height="152"><strong>Innovación digital</strong><span>Desarrollo web · Aplicaciones<br>Automatización · Inteligencia artificial</span></div>
+    <div class="hero-ayuda-foto hero-panel"><img src="hero-realista.jpg" alt="Portátil y móvil mostrando un proyecto web en azul eléctrico" width="900" height="1600" fetchpriority="high"></div>
   </div>
   <div class="wrap hero-ayuda-cards">
     <a href="#servicio-web">🌐<strong>Páginas web</strong><span>Proyectos y colaboraciones</span></a>
