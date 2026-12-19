@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deja tu opinión | Servicios Visibles</title>
+<title>Opiniones | Servicios Visibles</title>
 <meta name="description" content="Cuéntanos qué tal fue trabajar con Servicios Visibles.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://serviciosvisibles.com/opinion.html">
@@ -25,77 +25,7 @@ table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}td,th{bor
 .btn.alt{background:#0b1120;color:#fff;border:1px solid var(--line)}
 footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 16px;color:var(--muted);font-size:14px}
 footer a{color:var(--muted);margin-right:16px}
-</style></head>
-<body>
-<header><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="36" height="36">Servicios Visibles</a></div></header>
-<main class="wrap">
-
-<style>
-form{display:grid;gap:18px;margin-top:24px}label.f{display:grid;gap:6px;color:#fff;font-weight:600;font-size:15px}
-input[type=text],input[type=url],input[type=email],textarea{background:#080d18;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:#fff;font:inherit}
-input:focus,textarea:focus{outline:2px solid var(--acc);border-color:var(--acc)}
-.stars{display:flex;flex-wrap:wrap;gap:8px}.st input{position:absolute;opacity:0}
-.st span{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#0b1120;color:#facc15;cursor:pointer}
-.st input:checked+span{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}.chk input{margin-top:4px;accent-color:#3b9eff;width:18px;height:18px}
-button{background:var(--acc);color:#000;font:700 16px Outfit,sans-serif;border:0;border-radius:999px;padding:16px 28px;cursor:pointer;justify-self:start}
-.actions{display:flex;flex-wrap:wrap;gap:12px}.actions button.secondary{background:transparent;color:#fff;border:1px solid var(--line)}.note{color:var(--muted);font-size:14px;margin:0}
-small{color:var(--muted);font-weight:400}
-</style>
-<h1>¿Qué tal fue trabajar conmigo?</h1>
-<p>Tu opinión ayuda a otros negocios a decidirse. Son dos minutos. Déjame tu correo para confirmar que eres cliente; no se publica. Al enviar, se abrirá tu correo o WhatsApp con la reseña ya preparada: solo tendrás que pulsar enviar. La reviso y la publico en la web.</p>
-<form id="review-form" name="opiniones">
-<p hidden><label>No rellenar: <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
-<label class="f">Tu nombre *<input type="text" name="nombre" required autocomplete="name" placeholder="Ej: David G."></label>
-<label class="f">Nombre de tu negocio *<input type="text" name="negocio" required placeholder="Ej: Reformas García"></label>
-<label class="f">Tu página web <small>(opcional)</small><input type="url" name="web" placeholder="https://"></label>
-<div class="f"><span style="color:#fff;font-weight:600">Valoración *</span><div class="stars"><label class="st"><input type="radio" name="valoracion" value="5" required checked><span>★★★★★</span></label><label class="st"><input type="radio" name="valoracion" value="4" required><span>★★★★</span></label><label class="st"><input type="radio" name="valoracion" value="3" required><span>★★★</span></label><label class="st"><input type="radio" name="valoracion" value="2" required><span>★★</span></label><label class="st"><input type="radio" name="valoracion" value="1" required><span>★</span></label></div></div>
-<label class="f">Tu opinión *<textarea name="comentario" rows="5" required placeholder="¿Qué necesitabas, cómo fue el trato y qué resultado has conseguido?"></textarea></label>
-<label class="f">Tu correo electrónico * <small>(no se publica; solo lo uso para confirmar tu reseña)</small><input type="email" name="email" required autocomplete="email" placeholder="tu@email.com"></label>
-<label class="chk"><input type="checkbox" name="permiso_publicar" value="Sí" required><span>Autorizo a publicar mi opinión, mi nombre, el nombre de mi negocio y su web en serviciosvisibles.com. *</span></label>
-<label class="chk"><input type="checkbox" name="privacidad" value="Aceptada" required><span>He leído la <a href="/privacidad.html" target="_blank">política de privacidad</a>. *</span></label>
-<div class="actions"><button type="button" data-send="email">Enviar mi reseña por correo</button><button type="button" class="secondary" data-send="whatsapp">Enviar por WhatsApp</button></div>
-<p class="note">Tu correo no se publica. Solo lo uso para confirmar que la reseña es de un cliente real.</p>
-</form>
-</main>
-<script>
-(function(){
-  var form=document.getElementById('review-form');
-  function value(name){var field=form.elements[name];return field?String(field.value||'').trim():'';}
-  function buildMessage(){
-    var rating=Number(value('valoracion')||5);
-    var lines=[
-      'Hola Adrián, quiero dejar una reseña para Servicios Visibles.',
-      '',
-      'Nombre: '+value('nombre'),
-      'Negocio: '+value('negocio'),
-      'Web: '+(value('web')||'No indicada'),
-      'Valoración: '+'★'.repeat(rating)+' ('+rating+'/5)',
-      'Correo de contacto (no publicar): '+value('email'),
-      '',
-      'Opinión:',
-      value('comentario'),
-      '',
-      'Autorizo a publicar mi opinión, mi nombre, el nombre de mi negocio y su web en serviciosvisibles.com.',
-      'He leído la política de privacidad.'
-    ];
-    return lines.join('\n');
-  }
-  function send(channel){
-    if(value('_honey'))return;
-    if(!form.reportValidity())return;
-    var message=buildMessage();
-    if(channel==='whatsapp'){
-      window.open('https://wa.me/34697755437?text='+encodeURIComponent(message),'_blank','noopener');
-    }else{
-      window.location.href='mailto:webspain2026@gmail.com?subject='+encodeURIComponent('Nueva reseña para serviciosvisibles.com')+'&body='+encodeURIComponent(message);
-    }
-  }
-  form.querySelectorAll('[data-send]').forEach(function(button){
-    button.addEventListener('click',function(){send(button.getAttribute('data-send'));});
-  });
-})();
-</script>
-<footer><div class="wrap"><p>© 2026 Servicios Visibles · <a href="tel:+34697755437">+34 697 755 437</a> · <a href="mailto:webspain2026@gmail.com">webspain2026@gmail.com</a></p>
-<p><a href="/">Inicio</a><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a></p></div></footer>
-</body></html>
+</style></head><body><header><div class="wrap nav"><a class="logo" href="index.html"><span>Servicios <em>Visibles</em></span></a></div></header>
+<main><section class="section"><div class="wrap"><h1>Opiniones</h1><p>Esta sección no está activa. Puedes seguir explorando los proyectos y demostraciones de Servicios Visibles.</p>
+<p><a href="index.html">Explorar proyectos</a></p></div></section></main>
+<footer><div class="wrap"><p>© 2026 Servicios Visibles</p><p><a href="index.html">Inicio</a> · <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a></p></div></footer></body></html>
