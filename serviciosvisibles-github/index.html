@@ -604,6 +604,24 @@ header .wrap,.hero .wrap{width:min(1340px,100% - 56px)}
 .sv-blue{font-style:normal;color:#1fb6ff}
 .wa-float{transition:opacity .25s,transform .25s}
 
+
+/* Reseñas */
+#resenas{scroll-margin-top:92px}
+.review-form-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:52px;align-items:start}
+.review-form{background:linear-gradient(160deg,rgba(13,42,88,.72),rgba(5,18,44,.82));border:1px solid var(--line2);border-radius:26px;padding:34px;box-shadow:var(--shadow)}
+.stars-field{border:0;margin:0 0 22px;padding:0}
+.stars-field legend{font-weight:700;color:var(--ink);margin-bottom:8px}
+.stars-input{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.stars-input input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.stars-input label{font-size:2.25rem;line-height:1;color:#395274;cursor:pointer;margin:0;padding:4px;transition:color .15s,transform .15s}
+.stars-input label:hover,.stars-input label:hover~label,.stars-input input:checked~label{color:var(--gold)}
+.stars-input input:focus-visible+label{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-weight:500;color:var(--body);margin:4px 0 22px}
+.consent input{width:22px;height:22px;min-height:22px;flex:none;margin-top:3px;accent-color:#00a2ff}
+.review-status{display:none;margin-top:16px;border:1px solid rgba(37,211,102,.5);background:rgba(37,211,102,.12);color:#d8ffe4;border-radius:13px;padding:13px 17px;font-weight:600}
+.review-status.show{display:block}
+@media(max-width:880px){.review-form-wrap{grid-template-columns:1fr;gap:30px}}
+@media(max-width:560px){.review-form{padding:26px 22px}.stars-input label{font-size:2rem}}
 </style>
 </head>
 <body>
@@ -624,6 +642,7 @@ header .wrap,.hero .wrap{width:min(1340px,100% - 56px)}
       <a href="#como-trabajo">Cómo se crea</a>
       <a href="#sobre-mi">El proyecto</a>
       <a href="#preguntas">Preguntas</a>
+      <a href="#resenas">Reseñas</a>
       <a href="#contacto">Explorar</a>
       
     </nav>
@@ -933,6 +952,51 @@ header .wrap,.hero .wrap{width:min(1340px,100% - 56px)}
 </section>
 
 
+
+<section class="alt" id="resenas" aria-labelledby="resenas-titulo">
+  <div class="wrap review-form-wrap">
+    <div>
+      <p class="kicker">Reseñas</p>
+      <h2 id="resenas-titulo">Deja tu valoración</h2>
+      <p style="margin-top:16px;font-size:1.08rem">Si hemos trabajado juntos en un proyecto o colaboración, cuéntame qué tal fue. Tu opinión ayuda a que otras personas conozcan el trabajo realizado.</p>
+      <p style="margin-top:14px">Al pulsar el botón se abrirá WhatsApp con tu reseña ya escrita para que la revises y la envíes. No se publica automáticamente: primero la recibo y la reviso.</p>
+    </div>
+    <form class="review-form" id="form-resena" novalidate>
+      <div class="form-row">
+        <div class="field">
+          <label for="resena-nombre">Tu nombre *</label>
+          <input id="resena-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required placeholder="Ej.: Juan">
+        </div>
+        <div class="field">
+          <label for="resena-empresa">Empresa *</label>
+          <input id="resena-empresa" name="empresa" type="text" autocomplete="organization" maxlength="100" required placeholder="Ej.: VALLDIGLLUM">
+        </div>
+      </div>
+      <fieldset class="stars-field">
+        <legend>Tu valoración *</legend>
+        <div class="stars-input" aria-label="Elige de 1 a 5 estrellas">
+          <input type="radio" id="estrella-5" name="estrellas" value="5" checked><label for="estrella-5" title="5 estrellas" aria-label="5 estrellas">★</label>
+          <input type="radio" id="estrella-4" name="estrellas" value="4"><label for="estrella-4" title="4 estrellas" aria-label="4 estrellas">★</label>
+          <input type="radio" id="estrella-3" name="estrellas" value="3"><label for="estrella-3" title="3 estrellas" aria-label="3 estrellas">★</label>
+          <input type="radio" id="estrella-2" name="estrellas" value="2"><label for="estrella-2" title="2 estrellas" aria-label="2 estrellas">★</label>
+          <input type="radio" id="estrella-1" name="estrellas" value="1"><label for="estrella-1" title="1 estrella" aria-label="1 estrella">★</label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="resena-texto">Tu reseña *</label>
+        <textarea id="resena-texto" name="texto" maxlength="1200" required placeholder="Cuenta qué proyecto hicimos y qué tal fue trabajar conmigo."></textarea>
+      </div>
+      <label class="consent" for="resena-consentimiento">
+        <input id="resena-consentimiento" name="consentimiento" type="checkbox" required>
+        <span>Acepto que mi nombre, mi empresa y esta reseña puedan publicarse en Servicios Visibles.</span>
+      </label>
+      <button class="btn btn-wa" type="submit">Enviar reseña por WhatsApp</button>
+      <p class="form-note">Se abrirá WhatsApp con el mensaje preparado. Solo tienes que pulsar enviar.</p>
+      <p class="review-status" id="resena-estado" role="status"></p>
+    </form>
+  </div>
+</section>
+
 <section class="section" id="contacto"><div class="wrap">
 <p class="kicker">Explorar</p><h2>Ideas que se convierten en proyectos reales</h2>
 <p>Descubre ejemplos de desarrollo web, aplicaciones, automatización e inteligencia artificial.</p>
@@ -970,6 +1034,7 @@ header .wrap,.hero .wrap{width:min(1340px,100% - 56px)}
           <li><a href="#sobre-mi">El proyecto</a></li>
           <li></li>
           <li><a href="#preguntas">Preguntas frecuentes</a></li>
+          <li><a href="#resenas">Dejar una reseña</a></li>
         </ul>
       </nav>
       <div>
@@ -1003,6 +1068,31 @@ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isInt
 document.querySelectorAll(".reveal").forEach(function(e){io.observe(e)});})();
 </script>
 
+
+<script>
+(function(){
+  var form=document.getElementById('form-resena');
+  if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!form.reportValidity())return;
+    var nombre=form.elements.nombre.value.trim();
+    var empresa=form.elements.empresa.value.trim();
+    var texto=form.elements.texto.value.trim();
+    var estrellas=form.querySelector('input[name="estrellas"]:checked').value;
+    var mensaje='Hola Adrián, te dejo mi reseña para Servicios Visibles:\n\n'+
+      'Nombre: '+nombre+'\n'+
+      'Empresa: '+empresa+'\n'+
+      'Valoración: '+'★'.repeat(Number(estrellas))+' ('+estrellas+'/5)\n\n'+
+      'Reseña:\n'+texto+'\n\n'+
+      'Acepto que mi nombre, mi empresa y esta reseña puedan publicarse en Servicios Visibles.';
+    var estado=document.getElementById('resena-estado');
+    estado.textContent='Se ha abierto WhatsApp con tu reseña preparada. Pulsa enviar para terminar.';
+    estado.classList.add('show');
+    window.open('https://wa.me/34697755437?text='+encodeURIComponent(mensaje),'_blank','noopener');
+  });
+})();
+</script>
 <script data-goatcounter="https://serviciosvisibles-adrian.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
